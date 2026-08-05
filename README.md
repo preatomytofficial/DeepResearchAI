@@ -23,6 +23,7 @@
 - 🌐 **Web Search Integration** — Real-time web results via Google Custom Search API
 - 🎥 **YouTube Discovery** — Finds and analyzes relevant YouTube videos on your topic
 - 📄 **Comprehensive Reports** — Detailed research reports with citations and source links
+- 📋 **Copy Report** — One-click copy of the full research report
 - 📱 **Mobile Responsive** — Works perfectly on PC, tablet, and mobile
 - 💰 **100% Free** — No subscription, no signup, no hidden costs
 
@@ -32,11 +33,13 @@
 
 | Layer | Technology |
 |-------|-----------|
+| Frontend | HTML, CSS, Vanilla JavaScript (ES Modules) |
 | Build Tool | Vite |
-| Frontend | Vanilla JavaScript (ES Modules) |
-| AI Engine | Google Gemini AI (`gemini-2.0-flash`) |
+| AI Engine | Google Gemini AI (`gemini-1.5-flash`) |
 | Web Search | Google Custom Search API |
 | Video Search | YouTube Data API v3 |
+
+> ✅ No React, No TypeScript, No Backend — pure HTML/CSS/JS!
 
 ---
 
@@ -45,7 +48,7 @@
 | API | Required | Cost | Get It |
 |-----|----------|------|--------|
 | 🌟 **Gemini API** | ✅ Required | Free (1,500 req/day) | [aistudio.google.com](https://aistudio.google.com/app/apikey) |
-| 🔍 **Google Custom Search API** | ⚡ Optional | Free (100 req/day) | [console.cloud.google.com](https://console.cloud.google.com/) |
+| 🔍 **Google Custom Search API** | ⚡ Optional | Free (100 req/day) | [console.cloud.google.com](https://console.cloud.google.com/) or [serper.dev](https://serper.dev/) |
 | 🎥 **YouTube Data API v3** | ⚡ Optional | Free (10,000 units/day) | [console.cloud.google.com](https://console.cloud.google.com/) |
 
 > 💡 **Tip:** You can start with just the **Gemini API key** — it's free and takes 1 minute to get!
@@ -57,6 +60,8 @@
 ### 📋 Prerequisites — Install These First
 
 #### 1. 🟢 Node.js (v18 or higher)
+> Only needed to run the Vite dev server. Not needed for production.
+
 👉 [**Download Node.js**](https://nodejs.org/en/download) — Choose the **LTS** version
 
 #### 2. 💻 VS Code (Recommended)
@@ -79,14 +84,19 @@ Open VS Code → **File** → **Open Folder** → Select the extracted folder
 npm install
 ```
 
-**Step 4** — Add your API keys in `apikey.js`:
+**Step 4** — Open `apikey.js` and add your API keys:
 ```javascript
 export const API_KEYS = {
-  GEMINI_API_KEY: "your-gemini-api-key",
-  GEMINI_MODEL: "gemini-2.0-flash",
+  // Gemini API Key (Required)
+  GEMINI_API_KEY: "your-gemini-api-key-here",
+  GEMINI_MODEL: "gemini-1.5-flash",
+
+  // Google Custom Search API (Optional)
   GOOGLE_SEARCH_API_KEY: "your-google-search-api-key",
-  GOOGLE_SEARCH_CX: "your-custom-search-engine-id",
-  YOUTUBE_DATA_API_KEY: "your-youtube-data-api-key",
+  GOOGLE_SEARCH_CX: "your-search-engine-id",
+
+  // YouTube Data API v3 (Optional)
+  YOUTUBE_DATA_API_KEY: "your-youtube-api-key",
 };
 ```
 
@@ -108,7 +118,7 @@ http://localhost:5173
 ```bash
 npm run build
 ```
-Built files will be in the `dist/` folder — ready to deploy anywhere!
+Built files will be in the `dist/` folder — ready to deploy on Vercel, Netlify, or GitHub Pages!
 
 ---
 
@@ -124,7 +134,7 @@ Built files will be in the `dist/` folder — ready to deploy anywhere!
 ```
 I downloaded DeepResearch AI. Please help me:
 1. Run: npm install
-2. Open apikey.js and help me add my API keys
+2. Open apikey.js and help me replace the placeholder API keys with my real keys
 3. Run: npm run dev
 4. Open http://localhost:5173 in my browser
 Do each step one by one and fix any errors.
@@ -160,15 +170,25 @@ Your Topic
 
 ```
 DeepResearch-AI/
-├── index.html          # Main HTML template
+├── index.html          # Main HTML file
 ├── style.css           # All styles
 ├── app.js              # Application logic
-├── apikey.js           # API key configuration ⚠️
+├── apikey.js           # ⚠️ API key configuration (do not upload with real keys!)
 ├── package.json        # Dependencies
 └── dist/               # Production build output
 ```
 
-> ⚠️ **Important:** Never upload your `apikey.js` file with real API keys to GitHub! Add it to `.gitignore` to keep your keys safe.
+> ⚠️ **Important:** Add `apikey.js` to `.gitignore` before pushing to GitHub to keep your API keys safe!
+
+---
+
+## 🌐 Deploy for Free
+
+| Platform | Steps |
+|----------|-------|
+| **Vercel** | Connect GitHub repo → Auto-deploy |
+| **Netlify** | Connect GitHub repo → Auto-deploy |
+| **GitHub Pages** | Run `npm run build` → Upload `dist/` folder |
 
 ---
 
@@ -178,13 +198,13 @@ DeepResearch-AI/
 > Yes! The app is completely free. You only use your own free API keys from Google.
 
 **Q: Do I need all 3 API keys?**
-> No! Only the **Gemini API key** is required. Google Search and YouTube APIs are optional but improve results.
+> No! Only the **Gemini API key** is required. Google Search and YouTube APIs are optional but give better results.
 
 **Q: How do I get a free Gemini API key?**
 > Go to [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) → Sign in with Google → Click "Create API Key". Takes less than 1 minute!
 
 **Q: Will my API keys be safe?**
-> Yes, as long as you don't upload `apikey.js` to GitHub. Always add it to `.gitignore`.
+> Yes, as long as you add `apikey.js` to `.gitignore` before pushing to GitHub.
 
 **Q: Does it work on mobile?**
 > Yes! The interface is fully mobile-responsive.

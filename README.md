@@ -1,38 +1,85 @@
-# DeepResearch AI
+# 🔬 DeepResearch AI — AI-Powered Deep Research Tool
 
-A free deep research tool powered by Gemini AI, Google Search, and YouTube APIs.
+<p align="center">
+  <img src="https://img.shields.io/badge/Gemini-AI%20Powered-blue?style=for-the-badge&logo=google" />
+  <img src="https://img.shields.io/badge/Google-Search%20API-orange?style=for-the-badge&logo=google" />
+  <img src="https://img.shields.io/badge/YouTube-Data%20API-red?style=for-the-badge&logo=youtube" />
+  <img src="https://img.shields.io/badge/100%25-Free-green?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/No%20Signup-Required-purple?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Mobile-Responsive-cyan?style=for-the-badge" />
+</p>
 
-## Features
+<p align="center">
+  <b>Enter any topic and get a comprehensive research report<br>
+  synthesized from web sources and YouTube videos,<br>
+  analyzed by Google's Gemini AI — completely free.</b>
+</p>
 
-- AI-powered deep research on any topic
-- Web search integration via Google Custom Search API
-- YouTube video discovery and analysis
-- Comprehensive research reports with citations
-- Mobile-responsive design
-- 100% free, no sign-up required
+---
 
-## Demo
+## ✨ Features
 
-Enter any topic and get a comprehensive research report synthesized from web sources and YouTube videos, analyzed by Google's Gemini AI.
+- 🤖 **AI-Powered Research** — Gemini AI analyzes and synthesizes information from multiple sources
+- 🌐 **Web Search Integration** — Real-time web results via Google Custom Search API
+- 🎥 **YouTube Discovery** — Finds and analyzes relevant YouTube videos on your topic
+- 📄 **Comprehensive Reports** — Detailed research reports with citations and source links
+- 📱 **Mobile Responsive** — Works perfectly on PC, tablet, and mobile
+- 💰 **100% Free** — No subscription, no signup, no hidden costs
 
-## Getting Started
+---
 
-### Prerequisites
+## 🛠️ Tech Stack
 
-- Node.js 18+ installed
-- API keys for:
-  - **Gemini API** (required) - Get free at [Google AI Studio](https://aistudio.google.com/app/apikey)
-  - **Google Custom Search API** (optional) - Enable at [Google Cloud Console](https://console.cloud.google.com/)
-  - **YouTube Data API v3** (optional) - Enable at [Google Cloud Console](https://console.cloud.google.com/)
+| Layer | Technology |
+|-------|-----------|
+| Build Tool | Vite |
+| Frontend | Vanilla JavaScript (ES Modules) |
+| AI Engine | Google Gemini AI (`gemini-2.0-flash`) |
+| Web Search | Google Custom Search API |
+| Video Search | YouTube Data API v3 |
 
-### Installation
+---
 
-1. Install dependencies:
+## 🔑 API Keys Required
+
+| API | Required | Cost | Get It |
+|-----|----------|------|--------|
+| 🌟 **Gemini API** | ✅ Required | Free (1,500 req/day) | [aistudio.google.com](https://aistudio.google.com/app/apikey) |
+| 🔍 **Google Custom Search API** | ⚡ Optional | Free (100 req/day) | [console.cloud.google.com](https://console.cloud.google.com/) |
+| 🎥 **YouTube Data API v3** | ⚡ Optional | Free (10,000 units/day) | [console.cloud.google.com](https://console.cloud.google.com/) |
+
+> 💡 **Tip:** You can start with just the **Gemini API key** — it's free and takes 1 minute to get!
+
+---
+
+## 🚀 Getting Started
+
+### 📋 Prerequisites — Install These First
+
+#### 1. 🟢 Node.js (v18 or higher)
+👉 [**Download Node.js**](https://nodejs.org/en/download) — Choose the **LTS** version
+
+#### 2. 💻 VS Code (Recommended)
+👉 [**Download VS Code**](https://code.visualstudio.com/download)
+
+---
+
+### ⚙️ Setup Steps
+
+**Step 1** — Download the project:
+
+Click the green **"Code"** button → **"Download ZIP"** → Extract the ZIP file
+
+**Step 2** — Open in VS Code:
+
+Open VS Code → **File** → **Open Folder** → Select the extracted folder
+
+**Step 3** — Install dependencies:
 ```bash
 npm install
 ```
 
-2. Configure API keys in `apikey.js`:
+**Step 4** — Add your API keys in `apikey.js`:
 ```javascript
 export const API_KEYS = {
   GEMINI_API_KEY: "your-gemini-api-key",
@@ -43,52 +90,115 @@ export const API_KEYS = {
 };
 ```
 
-3. Run development server:
+**Step 5** — Start the development server:
 ```bash
 npm run dev
 ```
 
-4. Open http://localhost:5173 in your browser
+**Step 6** — Open your browser:
+```
+http://localhost:5173
+```
 
-### Build for Production
+🔬 Start researching any topic instantly!
 
+---
+
+### 🏗️ Build for Production
 ```bash
 npm run build
 ```
+Built files will be in the `dist/` folder — ready to deploy anywhere!
 
-The built files will be in the `dist/` folder.
+---
 
-## How It Works
+## 🤖 For Non-Coders — Easy Setup with VS Code AI
 
-1. **Web Search** - Searches Google Custom Search for relevant web sources
-2. **YouTube Search** - Finds relevant YouTube videos with details
-3. **AI Analysis** - Gemini AI analyzes all sources and generates a comprehensive report
-4. **Report Generation** - Displays the research report with citations and source links
+> **Don't know coding? No problem!** Follow these steps:
 
-## Project Structure
+1. Install **Node.js** and **VS Code** from the links above
+2. Download the project ZIP → Extract → Open VS Code → Open the folder
+3. Press **Ctrl + Shift + P** → type **"Chat"** → open AI assistant
+4. Paste this prompt:
 
 ```
-/
-├── index.html      # Main HTML template
-├── style.css       # All styles
-├── app.js          # Application logic
-├── apikey.js       # API key configuration
-├── package.json    # Dependencies
-└── dist/           # Production build output
+I downloaded DeepResearch AI. Please help me:
+1. Run: npm install
+2. Open apikey.js and help me add my API keys
+3. Run: npm run dev
+4. Open http://localhost:5173 in my browser
+Do each step one by one and fix any errors.
 ```
 
-## Technologies
+---
 
-- Vite - Fast build tool
-- Vanilla JavaScript (ES Modules)
-- Google Gemini AI
-- Google Custom Search API
-- YouTube Data API v3
+## ⚙️ How It Works
 
-## License
+```
+Your Topic
+    │
+    ▼
+🌐 Web Search ──────── Google Custom Search API
+    │                  (finds relevant web sources)
+    │
+    ▼
+🎥 YouTube Search ───── YouTube Data API v3
+    │                   (finds relevant videos)
+    │
+    ▼
+🤖 AI Analysis ─────── Google Gemini AI
+    │                  (analyzes all sources)
+    │
+    ▼
+📄 Research Report
+   (with citations & source links)
+```
 
-Free to use, forever.
+---
 
-## Credits
+## 📁 Project Structure
 
-Created by Preatom YT
+```
+DeepResearch-AI/
+├── index.html          # Main HTML template
+├── style.css           # All styles
+├── app.js              # Application logic
+├── apikey.js           # API key configuration ⚠️
+├── package.json        # Dependencies
+└── dist/               # Production build output
+```
+
+> ⚠️ **Important:** Never upload your `apikey.js` file with real API keys to GitHub! Add it to `.gitignore` to keep your keys safe.
+
+---
+
+## ❓ FAQ
+
+**Q: Is DeepResearch AI really free?**
+> Yes! The app is completely free. You only use your own free API keys from Google.
+
+**Q: Do I need all 3 API keys?**
+> No! Only the **Gemini API key** is required. Google Search and YouTube APIs are optional but improve results.
+
+**Q: How do I get a free Gemini API key?**
+> Go to [aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey) → Sign in with Google → Click "Create API Key". Takes less than 1 minute!
+
+**Q: Will my API keys be safe?**
+> Yes, as long as you don't upload `apikey.js` to GitHub. Always add it to `.gitignore`.
+
+**Q: Does it work on mobile?**
+> Yes! The interface is fully mobile-responsive.
+
+---
+
+## 📜 License
+
+Free to use, forever. ❤️
+
+---
+
+## 👨‍💻 Credits
+
+Created by **Preatom YT** — [@preatomytofficial](https://github.com/preatomytofficial)
+
+> ⭐ If you like this project, please give it a **star** on GitHub!

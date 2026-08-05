@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeepResearch AI — Free Deep Research Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow--1"></div>
+  <div class="bg-glow bg-glow--2"></div>
+  <div class="bg-glow bg-glow--3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="14" stroke="url(#g1)" stroke-width="2"/>
+          <circle cx="16" cy="16" r="8" stroke="url(#g1)" stroke-width="2" opacity="0.6"/>
+          <circle cx="16" cy="16" r="3" fill="url(#g1)"/>
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="32" y2="32">
+              <stop stop-color="#00E5FF"/>
+              <stop offset="1" stop-color="#00B4D8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div>
+        <h1 class="header__title">DeepResearch<span>AI</span></h1>
+        <p class="header__subtitle">Deep Research Tool</p>
+      </div>
+    </div>
+    <div class="header__badge">
+      <span class="pulse-dot"></span>
+      <span>100% Free</span>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Hero / Search -->
+    <section class="hero">
+      <h2 class="hero__heading">Research anything, <span class="grad-text">deeply</span>.</h2>
+      <p class="hero__desc">Enter a topic and the AI will search the web, scan YouTube, and synthesize a comprehensive research report — powered by Gemini, Google Search, and YouTube APIs.</p>
+
+      <form class="search-bar" id="researchForm">
+        <div class="search-bar__input-wrap">
+          <svg class="search-bar__icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="m20 20-3-3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="text"
+            id="researchQuery"
+            placeholder="e.g. Impact of quantum computing on cryptography"
+            autocomplete="off"
+            required
+          />
+        </div>
+        <button type="submit" class="btn-primary" id="researchBtn">
+          <span class="btn-primary__text">Research</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- Quick suggestions -->
+      <div class="suggestions">
+        <span class="suggestions__label">Try:</span>
+        <button class="chip" data-query="Latest breakthroughs in fusion energy">Fusion energy</button>
+        <button class="chip" data-query="History and future of artificial intelligence">AI history</button>
+        <button class="chip" data-query="Climate change mitigation strategies 2025">Climate strategies</button>
+        <button class="chip" data-query="SpaceX Starship development timeline">SpaceX Starship</button>
+      </div>
+    </section>
+
+    <!-- Loading state -->
+    <section class="loading-section" id="loadingSection" hidden>
+      <div class="loader">
+        <div class="loader__ring"></div>
+        <div class="loader__ring loader__ring--2"></div>
+        <div class="loader__ring loader__ring--3"></div>
+      </div>
+      <div class="loading-steps" id="loadingSteps">
+        <div class="loading-step" data-step="search">
+          <span class="loading-step__icon">1</span>
+          <span class="loading-step__text">Searching the web</span>
+        </div>
+        <div class="loading-step" data-step="youtube">
+          <span class="loading-step__icon">2</span>
+          <span class="loading-step__text">Scanning YouTube</span>
+        </div>
+        <div class="loading-step" data-step="analyze">
+          <span class="loading-step__icon">3</span>
+          <span class="loading-step__text">Analyzing with Gemini AI</span>
+        </div>
+        <div class="loading-step" data-step="report">
+          <span class="loading-step__icon">4</span>
+          <span class="loading-step__text">Generating report</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="resultsSection" hidden>
+      <!-- Error -->
+      <div class="error-card" id="errorCard" hidden>
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 8v4M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h3>Something went wrong</h3>
+          <p id="errorMessage"></p>
+        </div>
+      </div>
+
+      <!-- Report -->
+      <div class="report" id="reportCard" hidden>
+        <div class="report__header">
+          <div>
+            <h3 class="report__title" id="reportTitle"></h3>
+            <p class="report__meta" id="reportMeta"></p>
+          </div>
+          <button class="btn-ghost" id="copyBtn" title="Copy report">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
+              <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span>Copy</span>
+          </button>
+        </div>
+        <div class="report__body" id="reportBody"></div>
+      </div>
+
+      <!-- Sources -->
+      <div class="sources" id="sourcesCard" hidden>
+        <h3 class="sources__title">Web Sources</h3>
+        <div class="sources__grid" id="sourcesGrid"></div>
+      </div>
+
+      <!-- YouTube -->
+      <div class="youtube" id="youtubeCard" hidden>
+        <h3 class="youtube__title">YouTube Videos</h3>
+        <div class="youtube__grid" id="youtubeGrid"></div>
+      </div>
+    </section>
+
+    <!-- Empty state -->
+    <section class="empty-state" id="emptyState">
+      <div class="empty-state__icon">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="32" cy="32" r="28" stroke="url(#g2)" stroke-width="2" opacity="0.3"/>
+          <circle cx="32" cy="32" r="18" stroke="url(#g2)" stroke-width="2" opacity="0.5"/>
+          <circle cx="32" cy="32" r="8" stroke="url(#g2)" stroke-width="2" opacity="0.8"/>
+          <circle cx="32" cy="32" r="3" fill="url(#g2)"/>
+          <defs>
+            <linearGradient id="g2" x1="0" y1="0" x2="64" y2="64">
+              <stop stop-color="#00E5FF"/>
+              <stop offset="1" stop-color="#00B4D8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <p class="empty-state__text">Your research report will appear here</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p class="footer__copy">© Create By Preatom YT — Free to use, forever.</p>
+    <p class="footer__sub">This tool is 100% free. No sign-up, no limits.</p>
+  </footer>
+
+  <script type="module" src="apikey.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "deepresearch-ai",
+  "version": "1.0.0",
+  "description": "DeepResearch AI — Free Deep Research Tool. © Create By Preatom YT — Free to use, forever.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}

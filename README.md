@@ -219,6 +219,6 @@ Free to use, forever. ❤️
 
 ## 👨‍💻 Credits
 
-Created by **Preatom YT** — [@preatomytofficial](https://github.com/preatomytofficial)
+Created by **Rongon Kairy** — [@RongonKairy](https://github.com/RongonKairy)
 
 > ⭐ If you like this project, please give it a **star** on GitHub!
